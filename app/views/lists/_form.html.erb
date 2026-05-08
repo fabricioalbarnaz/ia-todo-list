@@ -1,0 +1,20 @@
+<%= form_with model: list do |f| %>
+  <% if list.errors.any? %>
+    <div>
+      <ul>
+        <% list.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name %>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.submit %>
+  </div>
+<% end %>
