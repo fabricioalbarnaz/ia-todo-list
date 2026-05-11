@@ -64,3 +64,14 @@ Added unit tests for the List model and ListsController:
 - `spec/models/list_spec.rb` — validations and dependent destroy association
 - `spec/requests/lists_spec.rb` — all CRUD actions (happy path and invalid params)
 - 13 examples, 0 failures
+
+---
+
+## Step 5 — Items Tests ✅
+
+**Branch:** `feature/tests-items`
+
+Added unit tests for the Item model and ItemsController:
+- `spec/models/item_spec.rb` — validations, default value for `done`, and association
+- `spec/requests/items_spec.rb` — all CRUD actions plus `toggle` (both directions)
+- 14 examples, 0 failures
