@@ -17,6 +17,21 @@ Created a new Rails 7.0 application with:
 
 ---
 
+## Step 2 — Items CRUD ✅
+
+**Branch:** `feature/items`
+
+Added full CRUD for Items nested under Lists, plus Turbo Stream toggle:
+- `Item` model with `title` (required), `description`, `done` (default false), `belongs_to :list`
+- `ItemsController` with new, create, edit, update, destroy, and `toggle` actions
+- `toggle` flips `item.done` and responds with a Turbo Stream to update only that item row
+- Each item row wrapped in `<turbo-frame id="item_<id>">` for partial page updates
+- `lists/show` updated with item checklist, done/open badges, and completion progress bar
+- Bootstrap 5 applied across all views: navbar, card grid on index, flash alerts
+- Routes updated to nest `resources :items` under `resources :lists`
+
+---
+
 ## Step 1 — Lists CRUD ✅
 
 **Branch:** `feature/lists`

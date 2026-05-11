@@ -1,17 +1,27 @@
-<h1>My Lists</h1>
-
-<%= link_to "New List", new_list_path %>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0">My Lists</h1>
+  <%= link_to "New List", new_list_path, class: "btn btn-primary" %>
+</div>
 
 <% if @lists.empty? %>
-  <p>No lists yet. Create your first one!</p>
+  <p class="text-muted">No lists yet. Create your first one!</p>
 <% else %>
-  <ul>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
     <% @lists.each do |list| %>
-      <li>
-        <%= link_to list.name, list %>
-        <%= link_to "Edit", edit_list_path(list) %>
-        <%= button_to "Delete", list, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
-      </li>
+      <div class="col">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"><%= link_to list.name, list, class: "text-decoration-none" %></h5>
+            <p class="card-text text-muted"><%= pluralize(list.items.count, "item") %></p>
+          </div>
+          <div class="card-footer d-flex gap-2">
+            <%= link_to "Edit", edit_list_path(list), class: "btn btn-sm btn-outline-secondary" %>
+            <%= button_to "Delete", list, method: :delete,
+                data: { turbo_confirm: "Are you sure?" },
+                class: "btn btn-sm btn-outline-danger" %>
+          </div>
+        </div>
+      </div>
     <% end %>
-  </ul>
+  </div>
 <% end %>
