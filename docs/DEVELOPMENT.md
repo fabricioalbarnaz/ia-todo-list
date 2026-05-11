@@ -17,6 +17,16 @@ Created a new Rails 7.0 application with:
 
 ---
 
+## Step 3 — RSpec Setup ✅
+
+**Branch:** `feature/rspec-setup`
+
+Added RSpec as the testing framework:
+- Added `rspec-rails ~> 6.0` to the Gemfile (development/test group)
+- Ran `rails generate rspec:install` to generate `.rspec`, `spec/spec_helper.rb`, and `spec/rails_helper.rb`
+
+---
+
 ## Step 2 — Items CRUD ✅
 
 **Branch:** `feature/items`
