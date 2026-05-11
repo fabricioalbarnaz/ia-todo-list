@@ -71,3 +71,8 @@ Each item row on `lists/show` is wrapped in a `<turbo-frame id="item_<id>">`. Th
 - `lists/index` — responsive card grid (`row-cols-1 row-cols-md-2 row-cols-lg-3`).
 - `lists/show` — item checklist with done/open badges and a completion progress bar.
 - Flash messages use Bootstrap alert classes.
+
+## Work Rules
+
+- Always update `docs/DEVELOPMENT.md` when completing a feature step.
+- Create clean commit messages and a PR for each feature.
