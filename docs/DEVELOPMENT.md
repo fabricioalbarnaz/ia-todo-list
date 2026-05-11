@@ -53,3 +53,14 @@ Added full CRUD for Items nested under Lists, plus Turbo Stream toggle:
 Added RSpec as the testing framework:
 - Added `rspec-rails ~> 6.0` to the Gemfile (development/test group)
 - Ran `rails generate rspec:install` to generate `.rspec`, `spec/spec_helper.rb`, and `spec/rails_helper.rb`
+
+---
+
+## Step 4 — Lists Tests ✅
+
+**Branch:** `feature/tests-lists`
+
+Added unit tests for the List model and ListsController:
+- `spec/models/list_spec.rb` — validations and dependent destroy association
+- `spec/requests/lists_spec.rb` — all CRUD actions (happy path and invalid params)
+- 13 examples, 0 failures
