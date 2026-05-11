@@ -1,0 +1,7 @@
+#!/bin/sh
+echo "Running test suite with coverage check..."
+bundle exec rspec --format progress
+if [ $? -ne 0 ]; then
+  echo "Commit aborted: tests failed or coverage is below 80%."
+  exit 1
+fi

@@ -75,3 +75,16 @@ Added unit tests for the Item model and ItemsController:
 - `spec/models/item_spec.rb` — validations, default value for `done`, and association
 - `spec/requests/items_spec.rb` — all CRUD actions plus `toggle` (both directions)
 - 14 examples, 0 failures
+
+---
+
+## Step 6 — Test Coverage Pre-commit Hook ✅
+
+**Branch:** `feature/test-coverage`
+
+Added SimpleCov coverage reporting and a pre-commit git hook:
+- Added `simplecov` gem to the Gemfile (development/test group)
+- Configured SimpleCov in `spec/rails_helper.rb` with an 80% minimum coverage threshold
+- Added `.githooks/pre-commit` script that runs the full test suite before each commit
+- Configured git to use `.githooks/` via `git config core.hooksPath .githooks` (project-scoped only)
+- Added `coverage/` to `.gitignore`
