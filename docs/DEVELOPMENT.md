@@ -88,3 +88,14 @@ Added SimpleCov coverage reporting and a pre-commit git hook:
 - Added `.githooks/pre-commit` script that runs the full test suite before each commit
 - Configured git to use `.githooks/` via `git config core.hooksPath .githooks` (project-scoped only)
 - Added `coverage/` to `.gitignore`
+
+---
+
+## Step 7 — Terminal Coverage Report ✅
+
+**Branch:** `feature/simplecov-console`
+
+Added `simplecov-console` to display uncovered lines directly in the terminal:
+- Added `simplecov-console` gem to the Gemfile (development/test group)
+- Configured SimpleCov to use both HTML and console formatters
+- After each test run, a table shows file coverage, missed lines, and line numbers
