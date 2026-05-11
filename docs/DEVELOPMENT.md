@@ -17,13 +17,17 @@ Created a new Rails 7.0 application with:
 
 ---
 
-## Step 3 — RSpec Setup ✅
+## Step 1 — Lists CRUD ✅
 
-**Branch:** `feature/rspec-setup`
+**Branch:** `feature/lists`
+**Commit:** `24d2086`
 
-Added RSpec as the testing framework:
-- Added `rspec-rails ~> 6.0` to the Gemfile (development/test group)
-- Ran `rails generate rspec:install` to generate `.rspec`, `spec/spec_helper.rb`, and `spec/rails_helper.rb`
+Added full CRUD for Lists:
+- `List` model with `name` (required) and `has_many :items, dependent: :destroy`
+- `ListsController` with index, show, new, create, edit, update, destroy
+- Views: index (card grid), show, new, edit, shared form partial
+- Root route pointing to `lists#index`
+- Migration and schema for the `lists` table
 
 ---
 
@@ -42,14 +46,10 @@ Added full CRUD for Items nested under Lists, plus Turbo Stream toggle:
 
 ---
 
-## Step 1 — Lists CRUD ✅
+## Step 3 — RSpec Setup ✅
 
-**Branch:** `feature/lists`
-**Commit:** `24d2086`
+**Branch:** `feature/rspec-setup`
 
-Added full CRUD for Lists:
-- `List` model with `name` (required) and `has_many :items, dependent: :destroy`
-- `ListsController` with index, show, new, create, edit, update, destroy
-- Views: index (card grid), show, new, edit, shared form partial
-- Root route pointing to `lists#index`
-- Migration and schema for the `lists` table
+Added RSpec as the testing framework:
+- Added `rspec-rails ~> 6.0` to the Gemfile (development/test group)
+- Ran `rails generate rspec:install` to generate `.rspec`, `spec/spec_helper.rb`, and `spec/rails_helper.rb`
