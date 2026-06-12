@@ -1,24 +1,43 @@
-# README
+# IA Todo List
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A simple todo list application built with Ruby on Rails 7.
 
-Things you may want to cover:
+## Stack
 
-* Ruby version
+- Ruby 3.2.2 / Rails 7.0
+- SQLite3
+- Bootstrap 5 (via CDN)
+- Turbo + Stimulus (via importmap)
 
-* System dependencies
+## Features
 
-* Configuration
+- Create and manage multiple lists
+- Add items to each list with a title and optional description
+- Toggle items as done/open without a full page reload (Turbo Streams)
+- Completion progress bar per list
 
-* Database creation
+## Setup
 
-* Database initialization
+```bash
+bundle install
+rails db:create db:migrate db:seed
+rails server
+```
 
-* How to run the test suite
+Open [http://localhost:3000](http://localhost:3000).
 
-* Services (job queues, cache servers, search engines, etc.)
+## Running Tests
 
-* Deployment instructions
+```bash
+rails test
+```
 
-* ...
+## Data Model
+
+```
+List  has_many :items, dependent: :destroy
+Item  belongs_to :list
+        - title (string, required)
+        - description (text)
+        - done (boolean, default: false)
+```
