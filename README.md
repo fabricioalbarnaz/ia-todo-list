@@ -2,6 +2,8 @@
 
 A simple todo list application built with Ruby on Rails 7.
 
+> This project was 100% created using AI — [Claude](https://claude.ai) by Anthropic.
+
 ## Stack
 
 - Ruby 3.2.2 / Rails 7.0
